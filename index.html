@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>Samagra Shiksha Kerala - Class IX Arabic SA1</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --paper: #FBF8F1;
+        --card: #FFFFFF;
+        --ink: #1F4B43;
+        --ink-dark: #12302B;
+        --gold: #AD7A2C;
+        --gold-soft: #F1E2C6;
+        --rule: #C9BFA8;
+        --text: #2A2A28;
+        --blank-line: #8B8474;
+        --answer-bg: #FCFBF7;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { max-width: 100%; overflow-x: hidden; }
+    body {
+        margin: 0;
+        background: linear-gradient(180deg, #EFE9DA 0%, #E6DFCB 100%);
+        font-family: 'Inter', sans-serif;
+        color: var(--text);
+        padding: 28px 12px 60px;
+    }
+
+    .toolbar {
+        max-width: 900px;
+        margin: 0 auto 18px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+    .toolbar .brand {
+        font-weight: 700;
+        color: var(--ink-dark);
+        font-size: 14px;
+        text-transform: uppercase;
+    }
+    .toolbar .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn.whatsapp { background: #1F7A5C; border-color: #1F7A5C; }
+    .btn.whatsapp:hover { background: #175F47; }
+    .btn:disabled { opacity: .6; cursor: not-allowed; }
+
+    .wa-panel {
+        max-width: 900px;
+        margin: 0 auto 18px;
+        background: #EAF6F0;
+        border: 1px solid #B9DDCB;
+        border-radius: 8px;
+        padding: 12px 18px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+    }
+    .wa-panel label { font-size: 13px; font-weight: 700; color: var(--ink-dark); white-space: nowrap; }
+    .wa-panel input {
+        flex: 1; min-width: 200px; border: 1px solid #B9DDCB; border-radius: 6px;
+        padding: 8px 10px; font-size: 13.5px; font-family: 'Inter', sans-serif;
+    }
+    .wa-panel .wa-note {
+        flex-basis: 100%; font-size: 11.5px; color: #3A5C4E;
+        font-family: 'Noto Sans Malayalam', sans-serif; line-height: 1.6;
+    }
+    
+    .btn {
+        border: 1px solid var(--ink); background: var(--ink); color: #fff;
+        padding: 9px 18px; border-radius: 6px; font-weight: 600; font-size: 13.5px; cursor: pointer;
+        transition: transform .12s ease, background .12s ease;
+    }
+    .btn:hover { background: var(--ink-dark); transform: translateY(-1px); }
+    .btn.secondary { background: transparent; color: var(--ink); }
+    .btn.secondary:hover { background: var(--gold-soft); }
+
+    .sheet {
+        max-width: 900px; margin: 0 auto; background: var(--card); border-radius: 10px;
+        box-shadow: 0 18px 40px -18px rgba(18,48,43,.35), 0 2px 8px rgba(0,0,0,.05);
+        padding: 40px 46px 54px; position: relative; overflow: hidden;
+    }
+    .sheet::before {
+        content: ""; position: absolute; inset: 0; border: 1px solid var(--rule);
+        margin: 14px; pointer-events: none; border-radius: 4px;
+    }
+    .corner { position: absolute; width: 46px; height: 46px; border: 2px solid var(--gold); opacity: .55; }
+    .corner.tl { top: 14px; left: 14px; border-right: none; border-bottom: none; }
+    .corner.tr { top: 14px; right: 14px; border-left: none; border-bottom: none; }
+    .corner.bl { bottom: 14px; left: 14px; border-right: none; border-top: none; }
+    .corner.br { bottom: 14px; right: 14px; border-left: none; border-top: none; }
+
+    header.title-block { text-align: center; position: relative; padding-bottom: 14px; margin-bottom: 6px; }
+    .logo-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+    .badge-circle {
+        width: 30px; height: 30px; border-radius: 50%;
+        border: 2px solid var(--ink); display: flex; align-items: center; justify-content: center;
+        font-weight: 700; font-size: 14px; color: var(--ink-dark); background: var(--gold-soft);
+    }
+    .badge-box {
+        padding: 4px 12px; border-radius: 6px; border: 2px solid var(--ink);
+        font-weight: 700; font-size: 15px; color: var(--ink-dark); background: var(--gold-soft);
+    }
+    header.title-block h1 {
+        font-weight: 700; font-size: 20px; margin: 2px 0 0; color: var(--ink-dark);
+    }
+    .meta-row {
+        display: flex; justify-content: space-between; align-items: flex-start;
+        gap: 14px; flex-wrap: wrap; margin-bottom: 10px; direction: ltr;
+    }
+    .meta-left, .meta-right {
+        font-size: 13.5px; font-weight: 600; color: var(--ink-dark); line-height: 1.9;
+    }
+    .meta-center { flex: 1; text-align: center; font-size: 18px; font-weight: 700; color: var(--ink-dark); font-family: 'Amiri', serif; }
+    .doubleline { height: 0; border-top: 3px double var(--ink); margin: 6px 0 16px; }
+
+    .studentbox {
+        background: var(--gold-soft); border: 1px solid var(--gold); border-radius: 8px;
+        padding: 14px 18px; display: grid; grid-template-columns: repeat(3, 1fr);
+        gap: 12px 18px; margin-bottom: 20px; direction: ltr;
+    }
+    .studentbox .field { display: flex; flex-direction: column; gap: 4px; }
+    .studentbox label {
+        font-size: 11.5px; font-weight: 700; text-transform: uppercase; color: var(--ink-dark);
+    }
+    .studentbox label .ar-label {
+        font-family: 'Amiri', serif; font-size: 13px; font-weight: 700; text-transform: none;
+        letter-spacing: 0; color: var(--gold); margin-inline-start: 6px;
+    }
+    .studentbox input {
+        border: none; border-bottom: 1.6px solid var(--ink); background: transparent;
+        padding: 4px 2px; font-size: 14.5px; color: var(--text);
+    }
+    .studentbox input:focus { outline: none; border-bottom-color: var(--gold); }
+    @media (max-width: 640px) { .studentbox { grid-template-columns: repeat(2, 1fr); } }
+
+    .instructions {
+        background: var(--answer-bg); border-right: 4px solid var(--gold);
+        padding: 12px 16px; margin-bottom: 26px; border-radius: 6px 0 0 6px; text-align: right;
+    }
+    .instructions .head {
+        font-family: 'Noto Sans Malayalam', sans-serif; font-weight: 700; font-size: 13.5px;
+        color: var(--ink-dark); margin-bottom: 6px; text-decoration: underline;
+    }
+    .instructions ul {
+        font-family: 'Noto Sans Malayalam', sans-serif; font-size: 13px; line-height: 1.85;
+        margin: 0; padding-right: 20px; color: var(--text);
+    }
+
+    section.qsection { margin-bottom: 34px; direction: rtl; }
+    .sec-head { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+    .sec-num {
+        width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--ink);
+        display: flex; align-items: center; justify-content: center;
+        font-weight: 700; color: var(--ink-dark); font-size: 15px; background: var(--gold-soft);
+    }
+    .sec-title { font-family: 'Amiri', serif; font-size: 18px; font-weight: 700; color: var(--ink-dark); }
+    .sec-rule { flex: 1; height: 0; border-top: 1px solid var(--rule); }
+    .marks-note {
+        font-family: 'Noto Sans Malayalam', sans-serif; font-size: 12.5px;
+        color: var(--gold); text-align: right; margin-bottom: 16px; font-weight: 600;
+    }
+
+    .arabic-block {
+        font-family: 'Amiri', serif; font-size: 18.5px; line-height: 2.3;
+        color: var(--text); text-align: justify; margin-bottom: 16px; padding: 14px 18px;
+        background: var(--answer-bg); border: 1px solid var(--rule); border-radius: 8px;
+    }
+
+    .qnum {
+        font-family: 'Amiri', serif; font-size: 17px; font-weight: 700;
+        color: var(--ink-dark); margin: 14px 0 8px;
+    }
+
+    .qa-answer {
+        display: block; width: 100%; margin-top: 6px; margin-bottom: 14px; border: none;
+        border-bottom: 1.6px dotted var(--blank-line); background: transparent;
+        font-family: 'Amiri', serif; font-size: 16px; padding: 6px 4px;
+    }
+    .qa-answer:focus { outline: none; border-bottom-color: var(--gold); }
+
+    table.grid-table {
+        width: 100%; border-collapse: collapse; margin-bottom: 10px; font-family: 'Amiri', serif;
+    }
+    table.grid-table th, table.grid-table td { border: 1px solid var(--rule); padding: 9px 10px; font-size: 15.5px; text-align: center; }
+    table.grid-table th { background: var(--gold-soft); color: var(--ink-dark); font-weight: 700; }
+    table.grid-table td input {
+        width: 100%; border: none; background: transparent; font-family: 'Amiri', serif; font-size: 15.5px;
+        text-align: center; padding: 4px; color: var(--ink-dark);
+    }
+
+    .choice-tag {
+        direction: rtl; text-align: center; font-family: 'Amiri', serif; font-size: 16px;
+        color: var(--gold); margin: 14px 0; font-weight: 700;
+    }
+    .choice-tag .ml { font-family: 'Noto Sans Malayalam', sans-serif; font-size: 13px; color: var(--gold); }
+
+    .sub-label {
+        direction: rtl; font-family: 'Amiri', serif; font-size: 16.5px; font-weight: 700; color: var(--gold);
+        display: flex; align-items: center; gap: 8px; margin: 18px 0 10px;
+    }
+    .sub-label .tag {
+        flex: none; width: 26px; height: 26px; border-radius: 6px; border: 1.6px solid var(--gold);
+        display: flex; align-items: center; justify-content: center; font-family: 'Inter',sans-serif;
+        font-weight: 700; font-size: 13px; color: var(--gold);
+    }
+
+    .details-box {
+        direction: rtl; border: 1.8px solid var(--ink); border-radius: 8px; padding: 16px 20px;
+        background: var(--answer-bg); margin-bottom: 16px;
+    }
+    .details-box .dt-title {
+        text-align: center; font-family: 'Amiri', serif; font-weight: 700; font-size: 16px;
+        color: var(--ink-dark); text-decoration: underline; margin-bottom: 12px;
+    }
+    .dt-row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-family: 'Amiri', serif; font-size: 15.5px; }
+    .dt-row .lbl { min-width: 120px; color: var(--gold); font-weight: 700; }
+    .dt-row input {
+        flex: 1; border: none; border-bottom: 1.6px dotted var(--blank-line); background: transparent;
+        font-family: 'Amiri', serif; font-size: 15px; padding: 4px 6px; direction: rtl; text-align: center;
+    }
+
+    footer.page-end {
+        text-align: center; margin-top: 30px; font-size: 11.5px; color: var(--blank-line); letter-spacing: .08em;
+    }
+
+    @media print {
+        body { background: #fff; padding: 0; }
+        .toolbar { display: none; }
+        .wa-panel { display: none; }
+        .sheet { box-shadow: none; border-radius: 0; padding: 24px 30px; max-width: 100%; }
+        .sheet::before { margin: 6px; }
+        input { color: #000 !important; }
+        section.qsection { page-break-inside: avoid; }
+    }
+</style>
+</head>
+<body>
+
+ <div class="toolbar">
+    <div class="brand">Class IX &middot; Arabic &middot; SA Term I</div>
+    <div class="actions">
+        <button class="btn secondary" onclick="document.querySelectorAll('input').forEach(i=>i.value='')">എല്ലാം മായ്ക്കുക (Clear all)</button>
+        <button class="btn" onclick="window.print()">ഡൗൺലോഡ് ചെയ്യുക / പ്രിന്റ്</button>
+        <button class="btn whatsapp" id="shareBtn" onclick="shareToTeacher()">📤 Share to Teacher (WhatsApp)</button>
+    </div>
+ </div>
+
+ <div class="wa-panel">
+    <label for="teacherWa">അധ്യാപകന്റെ WhatsApp നമ്പർ:</label>
+    <input type="text" id="teacherWa" placeholder="രാജ്യകോഡ് സഹിതം, ഉദാ: 919876543210">
+    <span class="wa-note">"Share to Teacher" അമർത്തുമ്പോൾ പൂരിപ്പിച്ച ഉത്തരങ്ങൾ സഹിതമുള്ള PDF ഡൗൺലോഡ് ആവുകയും, തുടർന്ന് അധ്യാപകന്റെ WhatsApp ചാറ്റ് ഓപ്പൺ ആവുകയും ചെയ്യും. ഡൗൺലോഡ് ആയ PDF ഫയൽ 📎 ബട്ടൺ വഴി ചാറ്റിലേക്ക് അറ്റാച്ച് ചെയ്ത് അയക്കാവുന്നതാണ്.</span>
+ </div>
+
+ <div class="sheet" id="sheet">
+    <span class="corner tl"></span><span class="corner tr"></span>
+    <span class="corner bl"></span><span class="corner br"></span>
+
+    <header class="title-block">
+        <div class="logo-row">
+            <span class="badge-circle">A</span>
+            <h1>SAMAGRA SHIKSHA – KERALA</h1>
+            <span class="badge-box">907</span>
+        </div>
+        <div style="font-family:'Amiri',serif; font-size:16px; color:var(--ink-dark); margin-bottom:4px;">تقييم الدور الأول ٢٠٢٥ - ٢٦ م</div>
+        <div style="font-weight:600; font-size:13.5px; color:var(--ink-dark); margin-bottom:8px;">Summative Assessment Term 1 - 2025-26</div>
+
+        <div class="meta-row">
+            <div class="meta-left">CLASS: IX</div>
+            <div class="meta-center">First Language Part-1, Paper 1 <span class="ar">(العربية)</span></div>
+            <div class="meta-right">Score: 40<br>Time: 1½ Hrs</div>
+        </div>
+        <div class="doubleline"></div>
+    </header>
+
+    <div class="studentbox">
+        <div class="field"><label>Name (പേര്) <span class="ar-label">الاسم</span></label><input type="text" id="stuName" placeholder="കുട്ടിയുടെ പേര്"></div>
+        <div class="field"><label>Class &amp; Division (ക്ലാസ്) <span class="ar-label">الصَّفُّ وَالشُّعْبَةُ</span></label><input type="text" id="stuClassDiv" placeholder="IX A/B..."></div>
+        <div class="field"><label>Roll No. (റോൾ നമ്പർ) <span class="ar-label">رَقْمُ الْقَيْدِ</span></label><input type="text" id="stuRoll" placeholder="റോൾ നമ്പർ"></div>
+    </div>
+
+    <div class="instructions">
+        <div class="head">പൊതു നിർദ്ദേശങ്ങൾ:</div>
+        <ul>
+            <li>ആദ്യത്തെ പതിനഞ്ച് മിനിറ്റ് സമാശ്വാസ സമയമാണ്. ചോദ്യങ്ങൾ വായിക്കാനും ഉത്തരങ്ങൾ ക്രമപ്പെടുത്താനും ഈ സമയം വിനിയോഗിക്കേണ്ടതാണ്.</li>
+            <li>നിർദ്ദേശങ്ങൾക്കനുസരിച്ച് ഉത്തരമെഴുതുക.</li>
+            <li>ഉത്തരമെഴുതുമ്പോൾ സ്കോർ, സമയം എന്നിവ പരിഗണിക്കണം.</li>
+        </ul>
+    </div>
+
+    <!-- SECTION I -->
+    <section class="qsection">
+        <div class="sec-head">
+            <div class="sec-num">I</div>
+            <div class="sec-title">اقْرَأِ الْفِقْرَةَ وَأَجِبْ عَنِ الْأَسْئِلَةِ (١ – ٤)</div>
+            <div class="sec-rule"></div>
+        </div>
+        <div class="marks-note">4x1 = 4 | 1 മുതൽ 4 വരെ എല്ലാ ചോദ്യങ്ങൾക്കും ഉത്തരമെഴുതണം.</div>
+
+        <div class="arabic-block">
+            عَزَمَ زَيْدٌ عَلَى الرِّحْلَةِ إِلَى دُبَيْ فِي الْعُطْلَةِ الصَّيْفِيَّةِ. تَمَّتِ التَّجْهِيزَاتُ وَخَرَجَ مَعَ الْأُسْرَةِ إِلَى الْمَطَارِ صَبَاحًا. رَكِبُوا الطَّائِرَةَ وَجَلَسَ زَيْدٌ بِجَانِبِ النَّافِذَةِ مُتَعَجِّبًا وَقَالَ: مَا أَجْمَلَ الْمَنَاظِرَ!
+        </div>
+
+        <div class="qnum">١) مُتَرَادِفُ كَلِمَةِ 'السَّفَرُ'</div>
+        <input type="text" class="qa-answer">
+
+        <div class="qnum">٢) مَاضِي كَلِمَةِ 'يَخْرُجُ'</div>
+        <input type="text" class="qa-answer">
+
+        <div class="qnum">٣) جَمْعُ كَلِمَةِ 'مَنْظَرٌ'</div>
+        <input type="text" class="qa-answer">
+
+        <div class="qnum">٤) مُفْرَدُ كَلِمَةِ 'النَّوَافِذُ'</div>
+        <input type="text" class="qa-answer">
+    </section>
+
+    <!-- SECTION II -->
+    <section class="qsection">
+        <div class="sec-head">
+            <div class="sec-num">II</div>
+            <div class="sec-title">أَجِبْ عَنْ ثَلَاثَةِ أَسْئِلَةٍ (٥ – ٧)</div>
+            <div class="sec-rule"></div>
+        </div>
+        <div class="marks-note">3x2 = 6 | 5 മുതൽ 7 വരെ മൂന്നെണ്ണത്തിന് ഉത്തരമെഴുതുക.</div>
+
+        <div class="sub-label"><span class="tag">٥a</span> اِقْرَأِ الْجُمَلَ وَكَمِّلْهَا كَمَا فِي الْمِثَالِ</div>
+        <div class="arabic-block" style="font-size:16px; line-height:1.8;">
+            <strong>الْمِثَالُ:</strong> الدَّارِسُ : مِنْ فَضْلِكَ، أُرِيدُ الْمِرْسَمَ。<br>
+            الصَّدِيقُ : الْمِرْسَمُ، تَفَضَّلْ.
+        </div>
+        <input type="text" class="qa-answer" placeholder="المشتري / البائع...">
+
+        <div class="choice-tag">أَوْ <span class="ml">(അല്ലെങ്കിൽ)</span></div>
+
+        <div class="sub-label"><span class="tag">٥b</span> كَمِلِ الْخَانَاتِ</div>
+        <table class="grid-table">
+            <tr><th>مَكْتَبَةٌ</th><th><input type="text"></th></tr>
+            <tr><td>كُلِّيَاتٌ</td><td><input type="text"></td></tr>
+            <tr><td>طَلَبَاتٌ</td><td><input type="text"></td></tr>
+            <tr><td>لَائِحَةٌ</td><td><input type="text"></td></tr>
+        </table>
+
+        <div class="qnum">٦) لَاحِظِ الصُّورَةَ وَأَعِدَّ تَعْلِيقًا لَهَا</div>
+        <div style="text-align:center; margin: 15px 0;">
+            <img src="https://images.unsplash.com/photo-1584824486509-112e4181ff6b?w=600&auto=format&fit=crop&q=80" alt="Drought / Water Crisis Image" style="max-width:100%; height:auto; border-radius:8px; border:1px solid var(--rule);" onerror="this.onerror=null; this.src='https://placehold.co/600x350/EFE9DA/12302B?text=Water+Crisis+Drought+Image';">
+        </div>
+        <input type="text" class="qa-answer">
+
+        <div class="choice-tag">أَوْ <span class="ml">(അല്ലെങ്കിൽ)</span></div>
+
+        <div class="sub-label"><span class="tag">٦b</span> لَاحِظِ الصُّورَةَ وَأَعِدَّ جُمْلَتَيْنِ عَنْ جَمَالِ الطَّبِيعَةِ</div>
+        <div style="text-align:center; margin: 15px 0;">
+            <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=600&auto=format&fit=crop&q=80" alt="Nature Scenery Image" style="max-width:100%; height:auto; border-radius:8px; border:1px solid var(--rule);" onerror="this.onerror=null; this.src='https://placehold.co/600x350/EFE9DA/12302B?text=Nature+Scenery+Image';">
+        </div>
+        <input type="text" class="qa-answer">
+        <input type="text" class="qa-answer">
+
+        <div class="qnum">٧) إِخْتَرِ الْكَلِمَاتِ الصَّحِيحَةَ مِنَ الْهِلَالَيْنِ</div>
+        <div class="arabic-block">
+            (أ) عَادَتِ الْفَتَاةُ مِنَ الرَّحْلَةِ (مَسْرُورًا / مَسْرُورَةً / مَسْرُورَة )<br>
+            (ب) صَلَّى الرَّجُلُ (خَاشِعِ / خَاشِعُ / خَاشِعًا)
+        </div>
+        <input type="text" class="qa-answer">
+    </section>
+
+    <!-- SECTION III -->
+    <section class="qsection">
+        <div class="sec-head">
+            <div class="sec-num">III</div>
+            <div class="sec-title">أَجِبْ عَنْ سِتَّةِ أَسْئِلَةٍ (٨ – ١٣)</div>
+            <div class="sec-rule"></div>
+        </div>
+        <div class="marks-note">6x3 = 18 | 8 മുതൽ 13 വരെ 6 എണ്ണത്തിന് ഉത്തരമെഴുതണം.</div>
+
+        <div class="sub-label"><span class="tag">٨a</span> أَعِدَّ مُلْصَقًا بِمُنَاسَبَةِ يَوْمِ الْمُدَرِّسِينَ</div>
+        <input type="text" class="qa-answer">
+
+        <div class="choice-tag">أَوْ <span class="ml">(അല്ലെങ്കിൽ)</span></div>
+
+        <div class="sub-label"><span class="tag">٨b</span> اكْتُبْ ثَلَاثَ جُمَلٍ عَنْ أَهَمِّيَةِ اللُّغَةِ الْعَرَبِيَّةِ</div>
+        <input type="text" class="qa-answer">
+        <input type="text" class="qa-answer">
+        <input type="text" class="qa-answer">
+
+        <div class="qnum">٩) كَمِلِ الدَّرْدَشَةَ (WhatsApp Chat) بَيْنَ هَاشِمٍ وَجُورْجِ</div>
+        <div class="arabic-block">
+            <strong>هَاشِمٌ:</strong> هَايْ، صَبَاحُ الْخَيْرِ<br>
+            <strong>جُورْجِ:</strong> صَبَاحُ النُّورِ<br>
+            <strong>هَاشِمٌ:</strong> أَيْنَ أَنْتَ؟<br>
+            <strong>جُورْجِ:</strong> <input type="text" class="qa-answer" style="display:inline-block; width:200px;"><br>
+            <strong>هَاشِمٌ:</strong> وَأَنْتَ؟<br>
+            <strong>جُورْجِ:</strong> <input type="text" class="qa-answer" style="display:inline-block; width:200px;"><br>
+            <strong>هَاشِمٌ:</strong> كَيْفَ حَيْدَرَآبَادُ؟<br>
+            <strong>جُورْجِ:</strong> <input type="text" class="qa-answer" style="display:inline-block; width:200px;">
+        </div>
+
+        <div class="qnum">١٠) اِخْتَرْ مِنَ الْفِقْرَةِ سِتَّ كَلِمَاتٍ تَتَعَلَّقُ بِالْمَطَارِ</div>
+        <div class="arabic-block">
+            وَصَلَ تُومَاسُ إِلَى مَطَارِ كُوتَشِنُ الدَّوْلِيِّ وَلَدَيْهِ جَوَازُ السَّفَرِ وَالتَّذْكِرَةُ. بَعْدَ الْإِجْرَاءَاتِ جَلَسَ فِي صَالَةِ الِانْتِظَارِ. عِنْدَ وَقْتِ الرَّحْلَةِ جَاءَ مُوَظَّفُ الْمَطَارِ وَطَلَبَ مِنْهُ بِطَاقَةَ الصُّعُودِ. ثُمَّ تَوَجَّهَ تُومَاسُ إِلَى الطَّائِرَةِ وَرَحَّبَتْهُ مُضِيفَةُ الطَّيْرَانِ، وَجَلَسَ عَلَى مَقْعَدِهِ.
+        </div>
+        <input type="text" class="qa-answer">
+        <input type="text" class="qa-answer">
+        <input type="text" class="qa-answer">
+        <input type="text" class="qa-answer">
+        <input type="text" class="qa-answer">
+        <input type="text" class="qa-answer">
+
+        <div class="qnum">١١) كَمِلِ الْخَانَةَ</div>
+        <table class="grid-table">
+            <tr><th>أَقْرَأْ كِتَابِي</th><th>تَقْرَأُ كِتَابَكَ</th><th>نَقْرَأْ كِتَابَنَا</th></tr>
+            <tr><td>أُحِبُّ لُغَتِي</td><td><input type="text"></td><td><input type="text"></td></tr>
+            <tr><td><input type="text"></td><td>تَذْهَبُ إِلَى بَيْتِكَ</td><td><input type="text"></td></tr>
+            <tr><td><input type="text"></td><td><input type="text"></td><td>نَكْتُبُ دَرْسَنَا</td></tr>
+        </table>
+
+        <div class="sub-label" style="margin-top:16px;"><span class="tag">١٢</span> اِقْرَأِ الْفِقْرَةَ وَأَكْمِلِ الْبَيَانَاتِ الشَّخْصِيَّةَ</div>
+        <div class="arabic-block">
+            سُونْدَارْ رَاجَانُ بِيتُشَاي (Sundar Rajan Pichai) هُوَ مَشْهُورٌ بِمِهْنَتِهِ كَالْمُدِيرِ التَّنْفِيذِيِّ (CEO) لِشَرِكَةِ جُوجُل (Google). وُلِدَ فِي ١٠ يُونِيُو ١٩٧٢م فِي وِلَايَةِ تَامِيلَ نَادُو بِالْهِنْدِ. وَالِدُهُ رَاغُونَاتُهَا بِيتْشَايْ، وَكَانَ مُهَنْدِسَ كَهْرَبَاءَ، وَوَالِدَتُهُ لَاكْشْمِي بَيْتُشَايْ، وَكَانَتْ مُوَظَّفَةً. دَرَسَ سُونْدَارُ الْهَنْدَسَةَ فِي الْهِنْدِ، ثُمَّ حَصَلَ عَلَى الْمَاجِسْتِيرِ مِنْ أَمْرِيكَا. مِنْ أَبْرَزِ إِنْجَازَاتِهِ تَطْوِيرُ وَقِيَادَةُ شَرِكَةِ جُوجُل.
+        </div>
+        <div class="details-box">
+            <div class="dt-title">الْبَيَانَاتُ الشَّخْصِيَّةُ</div>
+            <div class="dt-row"><span class="lbl">الْاِسْمُ الْكَامِلُ</span> : <input type="text" value="سُونْدَارْ رَاجَانُ بِيتُشَاي"></div>
+            <div class="dt-row"><span class="lbl">تَارِيخُ الْمِيلَادِ</span> : <input type="text" value="١٠ يُونِيُو ١٩٧٢م"></div>
+            <div class="dt-row"><span class="lbl">مَكَانُ الْمِيلَادِ</span> : <input type="text"></div>
+            <div class="dt-row"><span class="lbl">اسْمُ الْوَالِدِ</span> : <input type="text"></div>
+            <div class="dt-row"><span class="lbl">اسْمُ الْوَالِدَةِ</span> : <input type="text" value="لَاكْشْمِي بَيْتُشَايْ"></div>
+            <div class="dt-row"><span class="lbl">الْجِنْسِيَّةُ</span> : <input type="text"></div>
+            <div class="dt-row"><span class="lbl">الْمِهْنَةُ</span> : <input type="text"></div>
+        </div>
+    </section>
+
+    <!-- SECTION IV -->
+    <section class="qsection">
+        <div class="sec-head">
+            <div class="sec-num">IV</div>
+            <div class="sec-title">أَجِبْ عَنْ ثَلَاثَةِ أَسْئِلَةٍ (١٤ – ١٦)</div>
+            <div class="sec-rule"></div>
+        </div>
+        <div class="marks-note">3x4 = 12 | 14 മുതൽ 16 വരെ 3 എണ്ണത്തിന് ഉത്തരമെഴുതണം.</div>
+
+        <div class="sub-label"><span class="tag">١٤a</span> اِقْرَأْ مَعْلُومَاتِ الرِّحْلَةِ وَعَبِّي بِطَاقَةَ الصُّعُودِ (Boarding Pass)</div>
+        <div class="arabic-block">
+            السَّيِّدُ رَاجُو هُوَ أَحَدُ رُكَابِ الرِّحْلَةِ رَقَم A1343 الْمُقَرَّرَةِ فِي يَوْمِ ٠٩/١٢/٢٠٢٥م. مَوْعِدُ الْمُغَادَرَةِ السَّاعَةُ ٤:١٥ مَسَاءً، وَتَمَّ فَتْحُ الْبَوَّابَةِ M8 فِي السَّاعَةِ ٣:٤٥ مَسَاءً. جَلَسَ رَاجُو فِي الْمَقْعَدِ F4 مِنَ الدَّرَجَةِ السَّيَاحِيَّةِ. كَانَتْ رِحْلَتُهُ مُرِيحَةً جِدًّا.
+        </div>
+        <div class="details-box">
+            <div class="dt-title">BOARDING PASS</div>
+            <div class="dt-row"><span class="lbl">اسْمُ الْمُسَافِرِ</span> : <input type="text"></div>
+            <div class="dt-row"><span class="lbl">الِّرِّحْلَةُ</span> : <input type="text"></div>
+            <div class="dt-row"><span class="lbl">التَّارِيخُ</span> : <input type="text"></div>
+            <div class="dt-row"><span class="lbl">الْمُغَادَرَةُ</span> : <input type="text"></div>
+            <div class="dt-row"><span class="lbl">فَتْحُ الْبَوَّابَةِ</span> : <input type="text"></div>
+            <div class="dt-row"><span class="lbl">الْبَوَّابَةُ</span> : <input type="text"></div>
+            <div class="dt-row"><span class="lbl">الْمَقْعَدُ</span> : <input type="text"></div>
+            <div class="dt-row"><span class="lbl">الدَّرَجَةُ</span> : <input type="text"></div>
+        </div>
+
+        <div class="choice-tag">أَوْ <span class="ml">(അല്ലെങ്കിൽ)</span></div>
+
+        <div class="sub-label"><span class="tag">١٤b</span> لَاحِظِ الْمُلْصَقَ وَأَجِبْ عَنِ الْأَسْئِلَةِ</div>
+        <div class="arabic-block" style="text-align:center;">
+            <strong>"حَافِظْ عَلَى الْبِيئَةِ"</strong><br>
+            نَدْوَةٌ بِمُنَاسَبَةِ يَوْمِ الْبِيئَةِ<br>
+            قَاعَةُ الْمَدِينَةِ - كَالِيكُوت &nbsp;|&nbsp; السَّاعَةُ الْعَاشِرَةُ صَبَاحًا &nbsp;|&nbsp; ٢٥ يُونِيُو ٢٠٢٥م<br>
+            <strong>ضَيْفُ الشَّرَفِ:</strong> السَّيِّدُ أَحْمَدُ مُنْذِر (نَاشِطٌ بِيئِيٌّ)<br>
+            مَرْحَبًا بِكُمْ
+        </div>
+        <div class="qa-line">أ) مَنْ هُوَ ضَيْفُ الشَّرَفِ؟</div>
+        <input type="text" class="qa-answer">
+        <div class="qa-line">ب) مَا هِيَ رِسَالَةُ الْمُلْصَقِ؟</div>
+        <input type="text" class="qa-answer">
+        <div class="qa-line">ج) مَا هُوَ تَارِيخُ الْبَرْنَامَجِ؟</div>
+        <input type="text" class="qa-answer">
+        <div class="qa-line">د) أَيْنَ جَرَى الْبَرْنَامَجُ؟</div>
+        <input type="text" class="qa-answer">
+
+        <div class="qnum">١٥) اِقْرَأِ السِّيرَةَ الذَّاتِيَّةَ وَأَنْشِئْ مِنْهَا أَرْبَعَةَ أَسْئِلَةٍ</div>
+        <div class="arabic-block">
+            حَافِظُ بَكْ إِبْرَاهِيمُ شَاعِرٌ مِصْرِيٌّ مَشْهُورٌ. وُلِدَ فِي عَامِ ١٨٧٢م. يُلَقَّبُ بِشَاعِرِ النِّيلِ. كَانَ ضَابِطًا فِي الْجَيْشِ، ثُمَّ عَمِلَ فِي الصَّحَافَةِ وَالْأَدَبِ. كَتَبَ قَصَائِدَ وَطَنِيَّةً وَاجْتِمَاعِيَّةً، وَاشْتَهَرَ بِقَصِيدَتِهِ عَنِ اللُّغَةِ الْعَرَبِيَّةِ. تُوُفِّيَ عَامَ ١٩٣٢م.
+        </div>
+        <input type="text" class="qa-answer">
+        <input type="text" class="qa-answer">
+        <input type="text" class="qa-answer">
+        <input type="text" class="qa-answer">
+
+        <div class="qnum">١٦) أَكْتُبِ الْقِصَّةَ الذَّاتِيَّةَ عَنْ نَهْرِ بِهَارَاتَا (نهْر نيلا) بِاسْتِعْدَامِ النِّقَاطِ التَّالِيَّةِ</div>
+        <div class="hint-box">أَقْدَمُ أَنْهَارِ كَيْرَالَا &nbsp;•&nbsp; مُفِيدٌ لِلنَّاسِ &nbsp;•&nbsp; نَهْرُ نَقِيٌّ &nbsp;•&nbsp; حِمَايَتِي &nbsp;•&nbsp; صِرْتُ مُلَوَّثَةً</div>
+        <div class="qa-answer" contenteditable="true" style="min-height:120px;" placeholder="أَنَا نَهْرُ بَهَارَاتَا..."></div>
+    </section>
+
+    <footer class="page-end">— END OF QUESTION PAPER —</footer>
+ </div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+window.addEventListener('DOMContentLoaded', ()=>{
+    try{
+        const saved = localStorage.getItem('teacherWaNumber9');
+        if(saved) document.getElementById('teacherWa').value = saved;
+    }catch(e){ /* ignore */ }
+});
+
+function swapInputsForCapture(root){
+    const inputs = Array.from(root.querySelectorAll('input[type="text"]'));
+    const replaced = inputs.map(inp=>{
+        const cs = window.getComputedStyle(inp);
+        const span = document.createElement('span');
+        const val = (inp.value || '').trim();
+        span.textContent = val !== '' ? val : (inp.placeholder ? '' : '\u00A0');
+        span.style.display = 'inline-block';
+        span.style.minWidth = inp.offsetWidth + 'px';
+        span.style.maxWidth = inp.offsetWidth + 'px';
+        span.style.fontFamily = cs.fontFamily;
+        span.style.fontSize = cs.fontSize;
+        span.style.fontWeight = cs.fontWeight;
+        span.style.textAlign = cs.textAlign;
+        span.style.direction = cs.direction;
+        span.style.padding = cs.padding;
+        span.style.boxSizing = 'border-box';
+        span.style.color = '#12302B';
+        span.style.borderBottom = val !== '' ? '1.6px solid #12302B' : '1.6px dotted #8B8474';
+        span.style.verticalAlign = 'bottom';
+        inp.style.visibility = 'hidden';
+        inp.style.position = 'absolute';
+        inp.parentNode.insertBefore(span, inp);
+        return { inp, span };
+    });
+    return replaced;
+}
+
+function restoreInputsAfterCapture(replaced){
+    replaced.forEach(({inp, span})=>{
+        span.remove();
+        inp.style.visibility = '';
+        inp.style.position = '';
+    });
+}
+
+async function buildAnswerPdf(){
+    const sheet = document.getElementById('sheet');
+    const replaced = swapInputsForCapture(sheet);
+    let pdf;
+    try{
+        const canvas = await html2canvas(sheet, {
+            scale: 2,
+            useCORS: true,
+            backgroundColor: '#ffffff',
+            windowWidth: sheet.scrollWidth,
+            windowHeight: sheet.scrollHeight
+        });
+        const imgData = canvas.toDataURL('image/jpeg', 0.92);
+        const { jsPDF } = window.jspdf;
+        pdf = new jsPDF('p', 'mm', 'a4');
+        const pageWidth = 210;
+        const pageHeight = 297;
+        const imgWidth = pageWidth;
+        const imgHeight = (canvas.height * imgWidth) / canvas.width;
+        let heightLeft = imgHeight;
+        let position = 0;
+
+        pdf.addImage(imgData, 'JPEG', 0, position, imgWidth, imgHeight);
+        heightLeft -= pageHeight;
+
+        while (heightLeft > 0) {
+            position = heightLeft - imgHeight;
+            pdf.addPage();
+            pdf.addImage(imgData, 'JPEG', 0, position, imgWidth, imgHeight);
+            heightLeft -= pageHeight;
+        }
+    } finally {
+        restoreInputsAfterCapture(replaced);
+    }
+    return pdf;
+}
+
+async function shareToTeacher(){
+    const teacherWaEl = document.getElementById('teacherWa');
+    const teacherNumberRaw = teacherWaEl.value.trim();
+    if(!teacherNumberRaw){
+        alert('ദയവായി അധ്യാപകന്റെ WhatsApp നമ്പർ രാജ്യകോഡ് സഹിതം നൽകുക (ഉദാ: 919876543210)');
+        teacherWaEl.focus();
+        return;
+    }
+    const teacherNumber = teacherNumberRaw.replace(/[^0-9]/g, '');
+    if(teacherNumber.length < 10){
+        alert('WhatsApp നമ്പർ ശരിയല്ല. രാജ്യകോഡ് സഹിതം വീണ്ടും നൽകുക (ഉദാ: 919876543210)');
+        teacherWaEl.focus();
+        return;
+    }
+
+    const name = (document.getElementById('stuName').value || 'Student').trim() || 'Student';
+    const classDiv = (document.getElementById('stuClassDiv').value || 'IX').trim() || 'IX';
+    const roll = (document.getElementById('stuRoll').value || '').trim();
+
+    const btn = document.getElementById('shareBtn');
+    const originalLabel = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = 'PDF തയ്യാറാക്കുന്നു...';
+
+    try{
+        const pdf = await buildAnswerPdf();
+        const safeName = name.replace(/\s+/g, '_').replace(/[^\w\-]/g, '') || 'Student';
+        const filename = `${safeName}_ClassIX_Arabic_Answers.pdf`;
+        pdf.save(filename);
+
+        try{ localStorage.setItem('teacherWaNumber9', teacherNumberRaw); }catch(e){ /* ignore */ }
+
+        let msg = `അസ്സലാമു അലൈക്കും, ${name}`;
+        if(roll) msg += ` (${classDiv}, Roll ${roll})`;
+        else msg += ` (${classDiv})`;
+        msg += ` സമർപ്പിച്ച Class IX Arabic SA1 ചോദ്യപേപ്പർ ഉത്തരങ്ങളാണ് ഇത്. PDF ഇപ്പോൾ ഡൗൺലോഡ് ആയിട്ടുണ്ട് (${filename}) - ദയവായി അത് ഇവിടെ 📎 ബട്ടൺ വഴി അറ്റാച്ച് ചെയ്ത് അയക്കുക.`;
+
+        const waUrl = `https://wa.me/${teacherNumber}?text=${encodeURIComponent(msg)}`;
+        window.open(waUrl, '_blank');
+    }catch(err){
+        console.error(err);
+        alert('PDF ഉണ്ടാക്കുന്നതിൽ ഒരു പിശക് സംഭവിച്ചു. വീണ്ടും ശ്രമിക്കുക.');
+    }finally{
+        btn.disabled = false;
+        btn.textContent = originalLabel;
+    }
+}
+</script>
+
+</body>
+</html>
